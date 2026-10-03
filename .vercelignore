@@ -1,4 +1,3 @@
-# Internal files — not part of the public site
+# Not needed by the build or the public site
 SEO-FIXES-TODO.md
-tools/
-partials/
+dist/

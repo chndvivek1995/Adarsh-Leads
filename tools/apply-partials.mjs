@@ -11,7 +11,7 @@ const PARTS = [
   ["FOOTER", "partials/footer.html", /<footer[^>]*>[\s\S]*?<\/footer>/],
   ["STICKY", "partials/sticky-cta.html", /<div class="fixed inset-x-0 bottom-0 z-40(?:(?!<\/div>)[\s\S])*<\/div>/],
 ];
-const SKIP = new Set(["partials", "tools", "media", "covers", "brand", "brochures", "assets", ".git"]);
+const SKIP = new Set(["partials", "tools", "content", "dist", ".github", "media", "covers", "brand", "brochures", "assets", ".git"]);
 
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {

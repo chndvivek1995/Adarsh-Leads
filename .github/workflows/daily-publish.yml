@@ -1,0 +1,43 @@
+# Rebuilds the site every morning so a scheduled blog post whose publishDate is today goes live.
+# tools/build.py (run by Vercel on every deploy) only includes posts dated today or earlier (IST).
+# It never commits, so Vercel's "commit author" deployment rule is never tripped.
+#
+# One-time setup (owner):
+#   Vercel → Project → Settings → Git → Deploy Hooks → create a hook for branch "main"
+#   GitHub → repo → Settings → Secrets and variables → Actions → New repository secret
+#     VERCEL_DEPLOY_HOOK_URL = <the hook URL>
+name: daily-publish
+on:
+  schedule:
+    - cron: "30 0 * * *"   # 06:00 IST
+  workflow_dispatch:
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: What goes live today
+        id: today
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import datetime as dt, json, os
+          ist = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).date().isoformat()
+          due = [e for e in json.load(open("content/blog-calendar.json")) if e["publishDate"][:10] == ist]
+          written = [e for e in due if os.path.exists("content/posts/%s.html" % e["slug"])]
+          print("date=" + ist)
+          print("path=" + ("/blog/%s/" % written[0]["slug"] if written else ""))
+          print("missing=" + ("content/posts/%s.html" % due[0]["slug"] if due and not written else ""))
+          PY
+      - name: Check the scheduled post was built
+        run: python3 tools/build.py && python3 tools/check-site.py dist
+      - name: Trigger Vercel rebuild
+        env: { HOOK: "${{ secrets.VERCEL_DEPLOY_HOOK_URL }}" }
+        run: |
+          if [ -z "$HOOK" ]; then echo "::error::Secret VERCEL_DEPLOY_HOOK_URL is not set"; exit 1; fi
+          curl -fsS -X POST "$HOOK"
+      - name: Summary
+        run: |
+          echo "### Daily publish — ${{ steps.today.outputs.date }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Live today: ${{ steps.today.outputs.path || 'nothing scheduled' }}" >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "${{ steps.today.outputs.missing }}" ]; then echo "::warning::A post is due today but ${{ steps.today.outputs.missing }} is missing"; fi
+          if [ -n "${{ steps.today.outputs.path }}" ]; then echo "After ~2 minutes: Search Console → URL inspection → https://www.adarshprojects.co.in${{ steps.today.outputs.path }} → Request indexing" >> "$GITHUB_STEP_SUMMARY"; fi

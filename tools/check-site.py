@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """SEO and integrity checks for the static site. Run before every commit:
 
-    python3 tools/check-site.py
+    python3 tools/build.py && python3 tools/check-site.py dist     # the deployable output (recommended)
+    python3 tools/check-site.py                                     # the repo pages as they are
 
 Exits with status 1 and lists the problems if any check fails. It checks:
   1. one canonical per indexable page, on https://www.adarshprojects.co.in, equal to the page URL
@@ -12,6 +13,7 @@ Exits with status 1 and lists the problems if any check fails. It checks:
   5. one <h1>, a <title> under 60 characters and a meta description under 160 on each indexable page
   6. every internal link and image path points to a file that exists
   7. no URL on the non-www host anywhere in the pages
+  9. no two pages share a <title>, <h1> or URL slug
   8. outbound links go only to government sites (*.gov.in, *.nic.in, rbi.org.in), and project
      pages have none at all (WhatsApp chat links and the SISTER sites are allowed everywhere)
 """
@@ -21,12 +23,12 @@ import os
 import re
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.adarshprojects.co.in"
 GOV = re.compile(r"(\.gov\.in|\.nic\.in|^(www\.)?rbi\.org\.in)$")
 # Owner-approved sister sites (same channel partner) that may be linked from any page, incl. project pages.
 SISTER = {"adarshwelkinpark.online"}
-SKIP_DIRS = {"partials", "tools", "media", "covers", "brand", "brochures", "assets", ".git", "node_modules"}
+SKIP_DIRS = {"partials", "tools", "content", "dist", "media", "covers", "brand", "brochures", "assets", ".git", "node_modules"}
 problems = []
 
 
@@ -73,6 +75,7 @@ def all_types(node, out):
 
 
 indexable = set()
+seen_titles, seen_h1 = {}, {}
 for rel in sorted(pages()):
     h = open(os.path.join(ROOT, rel), encoding="utf-8").read()
     noindex = bool(re.search(r'<meta name="robots" content="[^"]*noindex', h))
@@ -103,6 +106,17 @@ for rel in sorted(pages()):
             bad(rel, "no meta description")
         elif len(html.unescape(desc.group(1))) > 160:
             bad(rel, "description is %d chars (max 160)" % len(html.unescape(desc.group(1))))
+        if titles:
+            t = html.unescape(titles[0]).strip().lower()
+            if t in seen_titles:
+                bad(rel, "same <title> as %s" % seen_titles[t])
+            seen_titles.setdefault(t, rel)
+        h1s = re.findall(r"<h1[^>]*>(.*?)</h1>", h, re.S)
+        if h1s:
+            t = html.unescape(re.sub(r"<[^>]+>", "", h1s[0])).strip().lower()
+            if t in seen_h1:
+                bad(rel, "same <h1> as %s" % seen_h1[t])
+            seen_h1.setdefault(t, rel)
         h1 = len(re.findall(r"<h1\b", h))
         if h1 != 1:
             bad(rel, "%d <h1> tags" % h1)

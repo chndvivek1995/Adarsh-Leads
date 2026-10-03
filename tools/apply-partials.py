@@ -45,7 +45,7 @@ def asset_versions():
 
 def html_files():
     for base, dirs, files in os.walk(ROOT):
-        dirs[:] = [d for d in dirs if d not in ("partials", "tools", "media", "covers", "brand", "brochures", "assets", ".git")]
+        dirs[:] = [d for d in dirs if d not in ("partials", "tools", "content", "dist", ".github", "media", "covers", "brand", "brochures", "assets", ".git")]
         for f in files:
             if f.endswith(".html"):
                 yield os.path.join(base, f)
