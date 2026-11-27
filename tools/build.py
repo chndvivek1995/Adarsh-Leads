@@ -196,7 +196,7 @@ SIDE_FORM = ('<div class="card p-5 shadow-sm"><p class="font-display text-xl fon
              '<label class="sr-only" for="lf-name">Name</label><input id="lf-name" class="field" required="" placeholder="Your name" autoComplete="name" value=""/>'
              '<label class="sr-only" for="lf-phone">Mobile number</label><div class="flex gap-2"><span class="field !w-auto text-muted">+91</span>'
              '<input id="lf-phone" class="field" required="" inputMode="numeric" placeholder="Mobile number" autoComplete="tel-national" value=""/></div>'
-             '<select aria-label="Project" class="field"><option>Adarsh Parkland Phase 2</option><option>Adarsh Rosewood</option><option>Adarsh Savana Phase 3</option>'
+             '<select aria-label="Project" class="field"><option>Adarsh Mayberry</option><option>Adarsh Greens Phase 3</option><option>Adarsh Crest Phase 2</option><option>Adarsh Stratuss Phase 2</option><option>Adarsh Parkland Phase 2</option><option>Adarsh Rosewood</option><option>Adarsh Savana Phase 3</option>'
              '<option>Adarsh Tropica Phase 2</option><option>Adarsh Welkin Park</option><option selected="">Not sure yet</option></select>'
              '<select aria-label="Best time to call" class="field"><option value="Morning (9–12)">Best time to call: Morning (9–12)</option>'
              '<option value="Afternoon (12–4)">Best time to call: Afternoon (12–4)</option><option value="Evening (4–8)" selected="">Best time to call: Evening (4–8)</option>'
@@ -208,7 +208,7 @@ CTA = ('<section class="overflow-hidden rounded-3xl bg-forest p-8 text-white md:
        '<p class="eyebrow !text-gold">Free site visit</p><h2 class="mt-2 text-3xl font-semibold md:text-4xl">See the project before you decide.</h2>'
        '<p class="mt-2 max-w-xl text-white/75">Walk the site, check the plot or tower, and get the dated price sheet in hand. We check the RERA record with you.</p></div>'
        '<div class="flex flex-wrap gap-3"><a class="btn btn-gold" href="/site-visit/">Book a site visit</a>'
-       '<a href="https://wa.me/917349410145?text=Hi%2C%20I%20want%20details%20on%20an%20Adarsh%20project" class="btn border border-white/30 text-white" target="_blank" rel="noopener">WhatsApp us</a>'
+       '<a href="https://wa.me/918790309004?text=Hi%2C%20I%20want%20details%20on%20an%20Adarsh%20project" class="btn border border-white/30 text-white" target="_blank" rel="noopener">WhatsApp us</a>'
        '</div></div></section>')
 
 
