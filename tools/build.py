@@ -208,7 +208,7 @@ CTA = ('<section class="overflow-hidden rounded-3xl bg-forest p-8 text-white md:
        '<p class="eyebrow !text-gold">Free site visit</p><h2 class="mt-2 text-3xl font-semibold md:text-4xl">See the project before you decide.</h2>'
        '<p class="mt-2 max-w-xl text-white/75">Walk the site, check the plot or tower, and get the dated price sheet in hand. We check the RERA record with you.</p></div>'
        '<div class="flex flex-wrap gap-3"><a class="btn btn-gold" href="/site-visit/">Book a site visit</a>'
-       '<a href="https://wa.me/918790309004?text=Hi%2C%20I%20want%20details%20on%20an%20Adarsh%20project" class="btn border border-white/30 text-white" target="_blank" rel="noopener">WhatsApp us</a>'
+       '<a href="https://wa.me/917349410145?text=Hi%2C%20I%20want%20details%20on%20an%20Adarsh%20project" class="btn border border-white/30 text-white" target="_blank" rel="noopener">WhatsApp us</a>'
        '</div></div></section>')
 
 
